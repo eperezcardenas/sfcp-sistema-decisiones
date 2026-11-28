@@ -8,17 +8,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sobrio, de mesa de dirección; el hallazgo como título, cifras y luego qué hacer.
-   IDEA: la pizzería: masa de harina como fondo, banda de salsa de tomate en la cabecera.
+   IDEA: la pizzería: fondo amarillo de masa, cabecera verde oliva, rojo de salsa como acento.
    PICTURE: la curva mensual de ventas por año, grande, junto al listado de alertas.
-   COLOUR and TYPE: harina #f6efe3, tomate #c8321b, albahaca #2e7d32, mozzarella fundida #e5a213,
-   corteza horneada #8d5a2b, cebolla morada #7b3f8c, aceituna negra #454a52. Schibsted Grotesk.
-   LAYOUT: cabecera en banda de tomate, barra de filtros fija, pestañas; tarjetas en rejilla que se apila bajo 600px. */
+   COLOUR and TYPE: masa #f7eed2, verde oliva #5a6b24, rojo tomate #c0281c, dorado de masa horneada #d9a72e,
+   oliva oscura #3b4518, oliva clara #a3ad5c. Schibsted Grotesk.
+   LAYOUT: cabecera en banda verde oliva, barra de filtros fija, pestañas; tarjetas en rejilla que se apila bajo 600px. */
 :root{color-scheme:light dark;
---bg:light-dark(#f6efe3,#1a1310);--panel:light-dark(#fffdf9,#251c17);--ink:light-dark(#2a1d15,#f3ebe2);--ink2:light-dark(#6e5d50,#b5a597);
---line:light-dark(#e4d8c7,#3d3029);--grid:light-dark(#efe6d8,#33281f);--brick:light-dark(#c8321b,#e0553a);--brickInk:#ffffff;--band:light-dark(#b42d18,#5a1a10);
---s1:light-dark(#c8321b,#ec5b3e);--s2:light-dark(#2e7d32,#5cb860);--s3:light-dark(#e5a213,#f1b83a);--s4:light-dark(#8d5a2b,#c48a52);
---s5:light-dark(#7b3f8c,#b07ac2);--s6:light-dark(#454a52,#9aa1ab);--prev:light-dark(#cdbfae,#6e6054);
---good:#2e7d32;--warn:#e5a213;--serious:#e07a2e;--crit:#a8121b}
+--bg:light-dark(#f7eed2,#191a10);--panel:light-dark(#fffcf2,#24261a);--ink:light-dark(#272a17,#f1edda);--ink2:light-dark(#67664a,#b4b293);
+--line:light-dark(#e6dcba,#3a3d29);--grid:light-dark(#efe6c8,#303322);--brick:light-dark(#c0281c,#e2503f);--brickInk:#ffffff;--band:light-dark(#4f5e1f,#2e3714);
+--s1:light-dark(#5a6b24,#9aae4a);--s2:light-dark(#c0281c,#e8584a);--s3:light-dark(#d9a72e,#e8bd4f);--s4:light-dark(#3b4518,#c7cf8f);
+--s5:light-dark(#a3ad5c,#6f7a33);--s6:light-dark(#8a2a17,#d98b6e);--prev:light-dark(#d6cca6,#5e5d45);
+--good:#5a6b24;--warn:#d9a72e;--serious:#d9692b;--crit:#c0281c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -29,7 +29,7 @@ h3{font-size:16px;font-weight:700}
 .wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
 header.top{padding:18px 0 16px;background:var(--band);color:#fff}
 header.top .src{color:rgba(255,255,255,.82)}
-header.top .logo svg{background:#fff6e8;border-radius:50%;padding:3px}
+header.top .logo svg{background:#f7eed2;border-radius:50%;padding:3px}
 .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
 .logo svg{flex:none}
@@ -54,7 +54,7 @@ textarea{width:100%;min-height:90px;resize:vertical;line-height:1.5}
 .reco p{margin:4px 0 0;font-size:14.5px}
 .reco p span{font-weight:700}
 .prio{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff}
-.prio.Alta{background:var(--crit)}.prio.Media{background:#b86a00}.prio.Baja{background:#5f5a55}
+.prio.Alta{background:var(--crit)}.prio.Media{background:#9a6f0c}.prio.Baja{background:#5a6b24}
 .mode{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:6px}
 .mode i{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--prev)}.mode.on i{background:var(--good)}
 .chat{display:flex;flex-direction:column;gap:10px;max-height:460px;overflow-y:auto;padding:4px 2px;margin-bottom:10px}
@@ -534,7 +534,7 @@ function rResumen(){const S=DB.S,yp=yearPair(),t=tot(CUR),A=alerts();
  draw('chCity',{type:'bar',data:{labels:cities.map(c=>DB.cities[c]),datasets:ys.map(y=>{const M=by(CUR.filter(i=>S.y[i]===y),i=>S.city[i]);return bar(String(y),cities.map(c=>M.get(c)?.v||0),yearColor(y,ys))})},
   options:{scales:{y:{...axUSD,beginAtZero:true},x:axNo},plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${usd(c.parsed.y)}`,afterBody:it=>{if(ys.length<2)return '';const c=cities[it[0].dataIndex],a=sum(CUR.filter(i=>S.city[i]===c&&S.y[i]===ys[ys.length-1]),i=>S.v[i]),b=sum(CUR.filter(i=>S.city[i]===c&&S.y[i]===ys[ys.length-2]),i=>S.v[i]);return 'Variación: '+sgn(ch(a,b))}}},legend:{position:'top',align:'start'}}}});
  if(DB.has.prod){const M=[...by(CUR,i=>S.prod[i]>=0?DB.P.cat[S.prod[i]]:'Sin categoría')].sort((a,b)=>b[1].u-a[1].u);
-  draw('chCatRes',{type:'bar',data:{labels:M.map(x=>x[0]),datasets:[bar('Utilidad bruta',M.map(x=>x[1].u),TH.s[1])]},options:{indexAxis:'y',scales:{x:{...axUSD,beginAtZero:true},y:axNo},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const o=M[c.dataIndex][1];return [`Utilidad: ${usd(o.u)}`,`Venta: ${usd(o.v)}`,`Margen: ${pct(o.uOk?o.u/o.uOk:null)}`]}}}}}})}
+  draw('chCatRes',{type:'bar',data:{labels:M.map(x=>x[0]),datasets:[bar('Utilidad bruta',M.map(x=>x[1].u),TH.s[2])]},options:{indexAxis:'y',scales:{x:{...axUSD,beginAtZero:true},y:axNo},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const o=M[c.dataIndex][1];return [`Utilidad: ${usd(o.u)}`,`Venta: ${usd(o.v)}`,`Margen: ${pct(o.uOk?o.u/o.uOk:null)}`]}}}}}})}
  // Sucursal, segmento y top 10 de productos (resumen ejecutivo)
  const brs=[...by(CUR,i=>S.br[i])].sort((a,b)=>b[1].v-a[1].v);
  draw('chBrRes',{type:'bar',data:{labels:brs.map(x=>DB.branches[x[0]]),datasets:[bar('Ventas',brs.map(x=>x[1].v),TH.s[0])]},options:{indexAxis:'y',scales:{x:{...axUSD,beginAtZero:true},y:axNo},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const o=brs[c.dataIndex][1];return [`Ventas: ${usd(o.v)}`,`Utilidad: ${usd(o.u)}`,`Margen: ${pct(o.uOk?o.u/o.uOk:null)}`]}}}}}});
@@ -580,7 +580,7 @@ function rProductos(){const S=DB.S,P=DB.P;if(!DB.has.prod){$('#tbCat').innerHTML
  $('#tbCat').innerHTML='<thead><tr><th>Categoría</th><th class="n">Venta</th><th class="n">% venta</th><th class="n">Utilidad</th><th class="n">Margen</th></tr></thead><tbody>'+cm.map(([k,o])=>`<tr><td>${esc(k)}</td><td class="n">${usdc(o.v)}</td><td class="n">${pct(o.v/tv)}</td><td class="n">${usdc(o.u)}</td><td class="n">${pct(o.uOk?o.u/o.uOk:null)}</td></tr>`).join('')+'</tbody>';
  const pn=by(CUR,i=>S.prod[i]>=0?P.nombre[S.prod[i]]:null),mv=o=>RK.met==='mg'?(o.uOk?o.u/o.uOk*100:null):o[RK.met];let arr=[...pn].filter(x=>mv(x[1])!=null&&(RK.met!=='mg'||x[1].n>=10)).sort((a,b)=>mv(b[1])-mv(a[1]));arr=RK.dir==='top'?arr.slice(0,10):arr.slice(-10).reverse();const ML={v:'venta',u:'utilidad',mg:'margen bruto',q:'unidades vendidas'},axR=RK.met==='mg'?{beginAtZero:true,ticks:{callback:v=>v+' %'},grid:{color:()=>TH.grid},border:{display:false}}:RK.met==='q'?{beginAtZero:true,ticks:{callback:v=>grp(v)},grid:{color:()=>TH.grid},border:{display:false}}:{...axUSD,beginAtZero:true};
  $('#rankTitle').textContent=`Productos con ${RK.dir==='top'?'mayor':'menor'} ${ML[RK.met]}`;
- draw('chRank',{type:'bar',data:{labels:arr.map(x=>x[0]),datasets:[bar(ML[RK.met],arr.map(x=>mv(x[1])),RK.dir==='top'?TH.s[0]:TH.s[3])]},options:{indexAxis:'y',scales:{x:axR,y:axNo},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const o=arr[c.dataIndex][1];return [`Venta: ${usd(o.v)}`,`Utilidad: ${usd(o.u)}`,`Margen: ${pct(o.uOk?o.u/o.uOk:null)}`,`Unidades: ${grp(o.q)}`]}}}}}});
+ draw('chRank',{type:'bar',data:{labels:arr.map(x=>x[0]),datasets:[bar(ML[RK.met],arr.map(x=>mv(x[1])),RK.dir==='top'?TH.s[0]:TH.s[1])]},options:{indexAxis:'y',scales:{x:axR,y:axNo},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const o=arr[c.dataIndex][1];return [`Venta: ${usd(o.v)}`,`Utilidad: ${usd(o.u)}`,`Margen: ${pct(o.uOk?o.u/o.uOk:null)}`,`Unidades: ${grp(o.q)}`]}}}}}});
  const pm=by(CUR,i=>S.prod[i]>=0?S.prod[i]:null),cats=DB.cats,shapes=['circle','rect','triangle','rectRot','star','crossRot'];
  draw('chMatrix',{type:'scatter',data:{datasets:cats.map((c,k)=>({label:c,pointStyle:shapes[k%6],pointRadius:6,pointHoverRadius:8,borderColor:TH.panel,borderWidth:1.5,backgroundColor:TH.s[k%6],data:[...pm].filter(([p])=>P.cat[p]===c&&pm.get(p).uOk).map(([p,o])=>({x:o.v,y:o.u/o.uOk*100,p}))}))},
   options:{scales:{x:{title:{display:true,text:'Venta (US$)'},grid:{color:()=>TH.grid},border:{display:false},ticks:{maxTicksLimit:6,callback:v=>usdc(v).replace('US$ ','$')}},y:{title:{display:true,text:'Margen bruto %'},grid:{color:()=>TH.grid},border:{display:false},ticks:{callback:v=>v+' %'}}},plugins:{legend:{position:'top',align:'start'},tooltip:{callbacks:{label:c=>{const p=c.raw.p;return `${P.nombre[p]}${P.tam[p]&&P.tam[p]!=='Único'?' '+P.tam[p]:''}: ${usd(c.raw.x)} · margen ${grp(c.raw.y,1)} %`}}}}}});
@@ -607,11 +607,11 @@ function rClientes(){if(!DB.has.cli){$('#kpisCli').innerHTML='';$('#tbSeg').inne
  const rows=segs.map(s=>{const l=cl.filter(i=>C.seg[i]===s),a=l.filter(i=>C.activo[i]!=null);return {s,n:l.length,act:a.length?a.filter(i=>C.activo[i]).length/a.length:null,tk:avg(l,i=>C.ticket[i]),g:avg(l,i=>C.gasto[i]),nps:npsIdx(l),gt:l.reduce((t,i)=>t+(C.gasto[i]||0),0)}}).sort((a,b)=>b.gt-a.gt);const gt=rows.reduce((t,r)=>t+r.gt,0);
  $('#tbSeg').innerHTML='<thead><tr><th>Segmento</th><th class="n">Clientes</th><th class="n">% activos</th><th class="n">Ticket promedio</th><th class="n">Gasto medio</th><th class="n">% del gasto total</th><th class="n">Satisfacción media</th><th class="n">Índice NPS</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${esc(r.s)}</td><td class="n">${grp(r.n)}</td><td class="n">${pct(r.act,0)}</td><td class="n">${r.tk!=null?'US$ '+grp(r.tk,2):'–'}</td><td class="n">${usd(r.g)}</td><td class="n">${pct(gt?r.gt/gt:null,0)}</td><td class="n">${r.nps?grp(r.nps.avg,1):'–'}</td><td class="n">${r.nps?grp(r.nps.idx,0):'–'}</td></tr>`).join('')+'</tbody>';
  const byC=new Map();for(const i of act){const k=C.ciudad[i]||'Sin ciudad';const o=byC.get(k)||{n:0,x:0};o.n++;if(!C.activo[i])o.x++;byC.set(k,o)}const ca=[...byC].sort((a,b)=>b[1].x/b[1].n-a[1].x/a[1].n);
- draw('chInact',{type:'bar',data:{labels:ca.map(x=>x[0]),datasets:[bar('Inactivos',ca.map(x=>x[1].x/x[1].n*100),TH.s[0])]},options:{indexAxis:'y',scales:{x:{beginAtZero:true,max:100,ticks:{callback:v=>v+' %'},grid:{color:()=>TH.grid},border:{display:false}},y:axNo},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${grp(c.parsed.x,1)} % · ${ca[c.dataIndex][1].x} de ${ca[c.dataIndex][1].n} clientes`}}}}});
+ draw('chInact',{type:'bar',data:{labels:ca.map(x=>x[0]),datasets:[bar('Inactivos',ca.map(x=>x[1].x/x[1].n*100),TH.s[1])]},options:{indexAxis:'y',scales:{x:{beginAtZero:true,max:100,ticks:{callback:v=>v+' %'},grid:{color:()=>TH.grid},border:{display:false}},y:axNo},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${grp(c.parsed.x,1)} % · ${ca[c.dataIndex][1].x} de ${ca[c.dataIndex][1].n} clientes`}}}}});
  const mo=new Map();for(const i of cl)if(C.motivo[i])mo.set(C.motivo[i],(mo.get(C.motivo[i])||0)+1);const ma=[...mo].sort((a,b)=>b[1]-a[1]);
  draw('chMotivo',{type:'bar',data:{labels:ma.map(x=>x[0]),datasets:[bar('Clientes',ma.map(x=>x[1]),TH.s[0])]},options:{indexAxis:'y',scales:{x:{beginAtZero:true,grid:{color:()=>TH.grid},border:{display:false}},y:axNo},plugins:{legend:{display:false}}}});
  const sc=Array.from({length:11},(_,k)=>cl.filter(i=>C.nps[i]!=null&&Math.round(C.nps[i])===k).length);
- draw('chNps',{type:'bar',data:{labels:sc.map((_,k)=>String(k)),datasets:[bar('Clientes',sc,sc.map((_,k)=>k>=9?TH.s[1]:k>=7?TH.prev:TH.s[0]))]},options:{scales:{y:{beginAtZero:true,grid:{color:()=>TH.grid},border:{display:false}},x:axNo},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>`Puntuación ${it[0].label} · ${+it[0].label>=9?'promotor':+it[0].label>=7?'pasivo':'detractor'}`}}}}})}
+ draw('chNps',{type:'bar',data:{labels:sc.map((_,k)=>String(k)),datasets:[bar('Clientes',sc,sc.map((_,k)=>k>=9?TH.s[0]:k>=7?TH.prev:TH.s[1]))]},options:{scales:{y:{beginAtZero:true,grid:{color:()=>TH.grid},border:{display:false}},x:axNo},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>`Puntuación ${it[0].label} · ${+it[0].label>=9?'promotor':+it[0].label>=7?'pasivo':'detractor'}`}}}}})}
 function rOperacion(){const S=DB.S;if(empty())return;
  if(!DB.has.ent){CH.chEntrega?.destroy();return}
  const del=CUR.filter(i=>S.ent[i]>0),keys=[...new Set(del.map(i=>S.y[i]*12+S.mo[i]))].sort((a,b)=>a-b),cities=[...new Set(del.map(i=>S.city[i]))].sort((a,b)=>DB.cities[a].localeCompare(DB.cities[b]));
