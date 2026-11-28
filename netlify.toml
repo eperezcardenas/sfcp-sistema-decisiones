@@ -1,0 +1,4 @@
+# Configuración de Netlify: el sitio es estático (sin compilación) y las funciones viven en netlify/functions.
+[build]
+  publish = "."
+  functions = "netlify/functions"
