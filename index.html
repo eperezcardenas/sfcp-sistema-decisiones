@@ -338,7 +338,7 @@ const sgn=(x,d=1)=>x==null||!isFinite(x)?'–':(x>0?'+':'')+grp(x*100,d)+' %';
 const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const yes=s=>['si','yes','true','1','activo','s','y'].includes(norm(s));
 const num=v=>{if(v==null||v==='')return null;if(typeof v==='number')return isFinite(v)?v:null;let s=String(v).trim().replace(/[^\d,.\-]/g,'');if(s.includes(',')&&s.includes('.'))s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');else if(s.includes(','))s=s.replace(',','.');const n=parseFloat(s);return isFinite(n)?n:null};
-const toDate=v=>{if(v==null||v==='')return null;if(v instanceof Date)return isNaN(v)?null:v;if(typeof v==='number'){if(v>20000&&v<80000)return new Date(Math.round((v-25569)*864e5)+12*36e5);return null}
+const toDate=v=>{if(v==null||v==='')return null;if(v instanceof Date)return isNaN(v)?null:v;if(typeof v==='number'){if(v>20000&&v<80000){const s=Math.floor(v);return new Date(Math.round((s-25569)*864e5)+12*36e5)}return null}
   const s=String(v).trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return new Date(+m[1],m[2]-1,+m[3],12);
   m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,+m[1],12)}const d=new Date(s);return isNaN(d)?null:d};
 
@@ -417,7 +417,7 @@ function build(T,srcLabel){
  SRC=srcLabel;return {rep};
 }
 // Hora 0–23 desde número (13), fracción de Excel (0,54) o texto («13:30», «1 pm»)
-const toHour=v=>{if(v==null||v==='')return -1;if(v instanceof Date)return v.getHours();if(typeof v==='number'){if(v>0&&v<1)return Math.floor(v*24);return v>=0&&v<24?Math.floor(v):-1}const s=String(v).trim().toLowerCase();const mm=s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?/);if(!mm)return -1;let h=+mm[1];if(mm[3]&&mm[3][0]==='p'&&h<12)h+=12;if(mm[3]&&mm[3][0]==='a'&&h===12)h=0;return h<24?h:-1};
+const toHour=v=>{if(v==null||v==='')return -1;if(v instanceof Date)return v.getHours();if(typeof v==='number'){if(v>20000)v=v-Math.floor(v);if(v>0&&v<1)return Math.floor(v*24+1e-6);return v>=0&&v<24?Math.floor(v):-1}const s=String(v).trim().toLowerCase();const mm=s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?/);if(!mm)return -1;let h=+mm[1];if(mm[3]&&mm[3][0]==='p'&&h<12)h+=12;if(mm[3]&&mm[3][0]==='a'&&h===12)h=0;return h<24?h:-1};
 const fdate=d=>{const x=new Date(d*864e5);return x.getUTCDate()+' '+MES[x.getUTCMonth()]+' '+x.getUTCFullYear()};
 
 function decodeRaw(t){const cols=t.cols,n=t.data[cols[0]].v.length,out=new Array(n);for(let i=0;i<n;i++){const o={};for(const c of cols){const d=t.data[c];o[c]=d.t==='k'?d.k[d.v[i]]:d.v[i]}out[i]=o}return out}
@@ -996,7 +996,7 @@ fi.addEventListener('change',()=>{PENDING=[...fi.files];$('#btnLoad').disabled=!
 dz.addEventListener('drop',e=>{e.preventDefault();PENDING=[...e.dataTransfer.files];$('#btnLoad').disabled=!PENDING.length;$('#report').innerHTML=`<p class="note">${PENDING.length} archivo(s) listo(s): ${esc(PENDING.map(f=>f.name).join(', '))}</p>`});
 let CURRENT_T=null;
 $('#btnLoad').addEventListener('click',async()=>{const out=[],T={...CURRENT_T};FILES=[];$('#mapper').hidden=true;$('#report').innerHTML='<p class="note">Procesando…</p>';
- for(const f of PENDING){try{const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});let got=null,first=null;
+ for(const f of PENDING){try{const wb=XLSX.read(await f.arrayBuffer(),/\.(csv|txt)$/i.test(f.name)?{raw:true}:{cellDates:false});let got=null,first=null;
   for(const sn of wb.SheetNames){const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{defval:null,raw:true});if(!rows.length)continue;const hd=Object.keys(rows[0]);if(!first)first={rows,sn,hd};const k=detectKind(hd);if(k){got={k,rows,sn,hd};break}}
   if(got){T[got.k]=got.rows;const fx=FILES.push({name:f.name,rows:got.rows,headers:got.hd,kind:got.k})-1;out.push(['ok',`${esc(f.name)}: reconocido como <b>${LABEL[got.k]}</b> (${grp(got.rows.length)} filas, hoja «${esc(got.sn)}»). <button type="button" class="linkbtn" data-map="${fx}">Asignar columnas</button>`])}
   else if(first){const fx=FILES.push({name:f.name,rows:first.rows,headers:first.hd,kind:null})-1;out.push(['bad',`${esc(f.name)}: no se reconocieron las columnas mínimas (Fecha y Venta neta para ventas; ProductoID y Producto para productos; ClienteID para clientes). Columnas encontradas: ${esc(first.hd.slice(0,12).join(', '))}. <button type="button" class="linkbtn" data-map="${fx}">Asignar columnas manualmente</button>`])}
@@ -1018,7 +1018,7 @@ let ORIG_T=null,ORIG_SRC='';
 function init(){if(ORIG_T){CURRENT_T={...ORIG_T};build(CURRENT_T,ORIG_SRC)}else{CURRENT_T={ventas:decodeRaw(RAW.ventas),productos:decodeRaw(RAW.productos),clientes:decodeRaw(RAW.clientes)};build(CURRENT_T,RAW.fuente)}fillFilters();BASE=rowsBase();CUR=BASE}
 async function loadServer(){if(!/^https?:$/.test(location.protocol))return;const T={...CURRENT_T},got=[];
  for(const k of ['ventas','productos','clientes']){for(const ext of ['xlsx','csv']){try{const r=await fetch(`data/${k}.${ext}`,{cache:'no-store'});if(!r.ok||/html/.test(r.headers.get('content-type')||''))continue;
-  const wb=XLSX.read(await r.arrayBuffer(),{cellDates:true});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:null,raw:true});if(rows.length&&detectKind(Object.keys(rows[0]))===k){T[k]=rows;got.push(`data/${k}.${ext}`)}break}catch(e){}}}
+  const wb=XLSX.read(await r.arrayBuffer(),ext==='csv'?{raw:true}:{cellDates:false});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:null,raw:true});if(rows.length&&detectKind(Object.keys(rows[0]))===k){T[k]=rows;got.push(`data/${k}.${ext}`)}break}catch(e){}}}
  if(!got.length)return;const prev={DB,SRC},src='Archivos publicados: '+got.join(', ');const r=build(T,src).rep;
  if(r.ok){ORIG_T=T;ORIG_SRC=src;CURRENT_T={...T};fillFilters();applyFilters();toast('Datos actualizados desde '+got.join(', '))}else{DB=prev.DB;SRC=prev.SRC}}
 theme();init();initIA();route();loadServer();
