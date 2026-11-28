@@ -68,6 +68,13 @@ textarea{width:100%;min-height:90px;resize:vertical;line-height:1.5}
 .prose p,.prose li{max-width:78ch}.prose h3{margin:18px 0 6px}.prose ol,.prose ul{padding-left:20px;margin:6px 0}.prose li{margin:4px 0}
 .ev{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid var(--line);margin-right:6px}
 .ev.si{border-color:var(--good);color:var(--good)}.ev.cond{border-color:#b86a00;color:#b86a00}.ev.no{border-color:var(--crit);color:var(--crit)}
+/* Sucursales */
+.cmp th,.cmp td{white-space:nowrap}.cmp tbody tr{cursor:pointer}.cmp tbody tr:hover td{background:var(--bg)}.cmp tr.sel td{background:var(--bg);font-weight:700}
+.cmp td.good{color:var(--good);font-weight:700}.cmp td.bad{color:var(--crit);font-weight:700}
+.lt{display:inline-flex;align-items:center;gap:4px;margin-right:8px}.lt::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--prev)}.lt.good::before{background:var(--good)}.lt.bad::before{background:var(--crit)}
+.cmp td.good::before,.cmp td.bad::before{content:"● ";font-size:10px;vertical-align:1px}
+.goal{display:flex;flex-direction:column;gap:4px}.goal input{width:90px;flex:none}.goal .ask{flex-direction:row}.goal .ask{align-items:center}
+@media(max-width:980px){#ficha .c7,#ficha .c5{grid-column:span 12!important}}
 .mapper{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
 .mapper table select{min-width:0;width:100%}
 .linkbtn{min-height:32px;padding:2px 10px;font-size:13.5px;margin-left:4px}
@@ -86,6 +93,7 @@ main{padding:28px 0 60px}
 .kpi .l{font-size:13px;color:var(--ink2)}
 .kpi .v{font-size:clamp(21px,2.1vw,26px);font-weight:800;white-space:nowrap;line-height:1.2;margin:2px 0}
 .kpi .d{font-size:13px;color:var(--ink2);white-space:nowrap}
+.okc::before{content:"● ";color:var(--good)}.badc::before{content:"● ";color:var(--crit)}
 .up::before{content:"▲ "}.down::before{content:"▼ "}.flat::before{content:"■ ";color:var(--ink2)}.good::before{color:var(--good)}.bad::before{color:var(--crit)}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr));margin-bottom:14px}
 .card{background:var(--panel);border-radius:10px;padding:16px 16px 14px;grid-column:span 6}
@@ -149,7 +157,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <button id="fReset" type="button">Limpiar filtros</button>
   </div>
   <nav class="tabs" aria-label="Secciones">
-    <a href="#resumen">Resumen ejecutivo</a><a href="#ventas">Ventas</a><a href="#productos">Productos</a><a href="#clientes">Clientes</a><a href="#operacion">Operación</a><a href="#asistente">Asistente IA</a><a href="#analisis">Análisis del caso</a><a href="#datos">Cargar datos</a>
+    <a href="#resumen">Resumen ejecutivo</a><a href="#sucursales">Sucursales</a><a href="#ventas">Ventas</a><a href="#productos">Productos</a><a href="#clientes">Clientes</a><a href="#operacion">Operación</a><a href="#asistente">Asistente IA</a><a href="#analisis">Análisis del caso</a><a href="#datos">Cargar datos</a>
   </nav>
 </div></div>
 
@@ -172,6 +180,25 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div class="card c5"><div class="hd"><div><h2>Utilidad bruta por categoría</h2><p class="note">US$ y margen sobre venta neta</p></div></div><div class="fig"><canvas id="chCatRes"></canvas></div></div>
   </div>
   <div class="grid"><div class="card c12"><div class="hd"><h2>Todas las alertas</h2></div><ul class="alerts" id="alertsAll"></ul></div></div>
+</section>
+
+<section class="view" id="v-sucursales">
+  <div class="lead"><div><h1 id="brHead">Sucursales</h1><p class="sub" id="brSub"></p></div>
+  <label class="note goal">Meta de crecimiento frente al periodo anterior<span class="ask"><input type="number" id="brGoal" step="1" value="0" aria-label="Meta de crecimiento en porcentaje"><b>%</b></span></label></div>
+  <div class="grid"><div class="card c12"><div class="hd"><div><h2>Comparativo de sucursales</h2><p class="note">Cada indicador se compara con el promedio de las sucursales: <span class="lt good">mejor</span> <span class="lt bad">peor</span> <span class="lt">similar</span>. Pulse una sucursal para ver su ficha.</p></div></div><div class="scroll"><table id="tbBrCmp" class="cmp"></table></div></div></div>
+  <div class="grid">
+    <div class="card c5"><div class="hd"><div><h2>Qué diferencia a las sucursales</h2><p class="note">Prácticas que separan a unos locales de otros, y las que son iguales en todos</p></div></div><ul class="alerts" id="brDiff"></ul></div>
+    <div class="card c7"><div class="hd"><div><h2>Plan de acción por sucursal</h2><p class="note">Ordenado por prioridad e impacto estimado en el periodo</p></div></div><div class="scroll"><table class="stack" id="tbPlan"></table></div></div>
+  </div>
+  <div class="grid"><div class="card c12" id="ficha"><div class="hd"><div><h2 id="brTitle">Ficha de la sucursal</h2><p class="note">Indicadores del local frente al promedio de las sucursales y frente a la mejor</p></div>
+    <label class="note">Sucursal <select id="brSel"></select></label></div>
+    <div class="kpis" id="brKpis"></div>
+    <div class="grid" style="margin-bottom:0">
+      <div class="c7" style="grid-column:span 7"><h3>Venta mensual frente al promedio de las sucursales</h3><div class="fig"><canvas id="chBrTrend"></canvas></div></div>
+      <div class="c5" style="grid-column:span 5"><h3>Prácticas del local</h3><div class="scroll"><table class="stack" id="tbBrPr"></table></div></div>
+    </div>
+    <h3 style="margin:16px 0 8px">Acciones para este local</h3><div class="recos" id="brPlan"></div>
+  </div></div>
 </section>
 
 <section class="view" id="v-ventas">
@@ -377,6 +404,7 @@ function build(T,srcLabel){
  if(C.id.length){const lastU=C.ultima.filter(Boolean).reduce((a,b)=>b>a?b:a,null);if(lastU){const lu=Math.round(Date.UTC(lastU.getFullYear(),lastU.getMonth(),lastU.getDate())/864e5);if(lu>maxD+31)Q.push(['medio','Bases con distinta fecha de corte',`La base de clientes registra compras hasta el ${fdate(lu)}, pero las ventas llegan al ${fdate(maxD)}. Los datos de clientes (gasto acumulado, total de compras) no son comparables con las ventas.`])}}
  if(P.id.length){let k=0;const s=new Set();for(let i=0;i<S.n;i++){const p=S.prod[i];if(p>=0&&!P.activo[p])s.add(p)}k=s.size;if(k)Q.push(['medio','Productos inactivos con ventas',`${k} productos marcados como inactivos en el catálogo siguen vendiéndose.`])}
  if(lateOut)Q.push(['medio','Valores atípicos en tiempos de entrega',`${grp(lateOut)} entregas superan los 60 minutos.`]);
+ {const dm=new Set();for(let i=0;i<S.n;i++)dm.add(new Date(S.day[i]*864e5).getUTCDate());const mx=Math.max(...dm);if(maxD-minD>90&&mx<=28)Q.push(['medio','Días 29 a 31 sin registros','Las ventas solo existen entre los días 1 y 28 de cada mes. Puede ser un corte en la exportación; conviene confirmarlo, porque subestima la venta mensual.'])}
  if(!m.hora)Q.push(['info','Sin hora de venta','La base solo trae la fecha. Los análisis por hora se sustituyen por día de la semana y mes.']);
  DB.quality=Q;
  rep.lines.push(['ok',`Ventas: ${grp(S.n)} transacciones válidas`+(bad+neg+dup?`; se descartaron ${grp(bad+neg+dup)} filas en la limpieza`:'')+` (${fdate(minD)} a ${fdate(maxD)}).`]);
@@ -451,22 +479,33 @@ function alerts(){const A=[],D=DB,S=D.S,yp=yearPair();if(!yp)return A;const {Y,P
  if(P!=null&&ip.length){const a=tot(iy),b=tot(ip),dv=ch(a.v,b.v),dn=ch(a.n,b.n),dt=ch(a.tk,b.tk);
   if(Math.abs(dv)>=0.03)A.push({lv:dv<=-0.1?'crit':dv<0?'alto':'opp',score:dv<=-0.1?100:Math.abs(dv)*100+(dv<0?20:0),t:`Las ventas netas ${dv<0?'cayeron':'crecieron'} ${grp(Math.abs(dv)*100,1)} % en ${yp.tc} frente a ${yp.tp}${lbl}`,
    p:`Pasaron de ${usdc(b.v)} a ${usdc(a.v)}. El número de pedidos varió ${sgn(dn)} y el ticket promedio ${sgn(dt)}: ${Math.abs(dn)>Math.abs(dt)*2?'el problema es de volumen de pedidos, no de precio':'el ticket explica buena parte del cambio'}.`,
-   a:dv<0?'Priorizar la recuperación de frecuencia de compra (recompra, reactivación de inactivos) antes que nuevas rebajas de precio.':'Identificar qué ciudades y canales explican el crecimiento para replicarlo.'});
+   a:dv<0?'Recuperar la frecuencia de compra de los clientes actuales (programas de recompra) antes que aplicar nuevas rebajas de precio.':'Identificar qué ciudades y canales explican el crecimiento para replicarlo.'});
   const cities=by(BASE,i=>S.city[i]);if(cities.size>1){const res=[...cities.keys()].map(c=>{const a=sum(iy.filter(i=>S.city[i]===c),i=>S.v[i]),b=sum(ip.filter(i=>S.city[i]===c),i=>S.v[i]);return {c,d:ch(a,b),a,b}}).filter(r=>r.d!=null).sort((x,y)=>x.d-y.d);
    if(res.length>1){const w=res[0],avgO=res.slice(1).reduce((s,r)=>s+r.d,0)/(res.length-1);if(w.d<avgO-0.03)A.push({lv:'alto',score:40+(avgO-w.d)*100,t:`${D.cities[w.c]} es la ciudad con peor evolución: ${sgn(w.d)}`,p:`El resto de ciudades promedia ${sgn(avgO)}. ${D.cities[w.c]} dejó de facturar ${usdc(w.b-w.a)} respecto a ${yp.tp}.`,a:`Revisar la operación de ${D.cities[w.c]} (servicio, tiempos, competencia local) con un plan específico por sucursal.`})}}
+  /* Recompra: ¿se perdieron clientes o compran menos veces? (medido en las ventas, por ClienteID) */
+  {const cy=new Set(),cp=new Set();for(const j of iy)if(S.cid[j]>=0)cy.add(S.cid[j]);for(const j of ip)if(S.cid[j]>=0)cp.add(S.cid[j]);
+   if(cp.size>20&&cy.size){let k=0;for(const c of cp)if(cy.has(c))k++;const ret=k/cp.size,fy=iy.length/cy.size,fp=ip.length/cp.size,df=ch(fy,fp);
+    if(ret>=0.8&&df<-0.1)A.push({lv:'alto',score:72,t:'Los clientes no se fueron: compran con menos frecuencia',p:`El ${pct(ret,0)} de los clientes que compraron en ${yp.tp} volvió a comprar en ${yp.tc}, pero cada uno pasó de ${grp(fp,1)} a ${grp(fy,1)} compras (${sgn(df)}). La caída viene de la frecuencia, no de clientes perdidos.`,a:'Programa de frecuencia para los clientes actuales: beneficio en la siguiente compra, recordatorios y combos de recompra. Medir las compras por cliente cada mes en cada sucursal.'})}}
  }
- if(D.has.ent){const cs=[...new Set(BASE.map(i=>S.city[i]))];const r=cs.map(c=>({c,a:deliv(iy.filter(i=>S.city[i]===c)),b:deliv(ip.filter(i=>S.city[i]===c))})).filter(x=>x.a.n>20);
-  if(r.length>1){r.sort((x,y)=>y.a.avg-x.a.avg);const w=r[0],o=r.slice(1),oAvg=o.reduce((s,x)=>s+x.a.avg,0)/o.length;
-   if(w.a.avg>oAvg*1.2)A.push({lv:'crit',score:90,t:`En ${D.cities[w.c]} la entrega a domicilio tarda ${grp(w.a.avg,0)} min en promedio`,p:`Las demás ciudades rondan ${grp(oAvg,0)} min${w.b.avg?`; en ${yp.tp} ${D.cities[w.c]} estaba en ${grp(w.b.avg,0)} min`:''}. El ${pct(w.a.late,0)} de sus entregas supera los 45 minutos.`,a:`Auditar la logística de reparto en ${D.cities[w.c]}: número de repartidores, zonas de cobertura y tiempos de despacho por sucursal.`})}}
- if(yp.mode==='year'&&yp.months.size>=6){const mm=[...yp.months].sort((a,b)=>a-b),cnt=mm.map(m=>iy.filter(i=>S.mo[i]===m).length);let dec=0;for(let k=1;k<cnt.length;k++)if(cnt[k]<cnt[k-1])dec++;
+ /* Entrega a domicilio por sucursal: se señalan los locales muy por encima de la mediana */
+ if(D.has.ent){const bs=[...new Set(iy.map(i=>S.br[i]))].map(b=>({b,a:deliv(iy.filter(i=>S.br[i]===b)),p:deliv(ip.filter(i=>S.br[i]===b))})).filter(x=>x.a.n>20);
+  if(bs.length>1){const md=[...bs].map(x=>x.a.avg).sort((x,y)=>x-y)[Math.floor(bs.length/2)],bad=bs.filter(x=>x.a.avg>md*1.2);
+   if(bad.length){const di=deliv(iy.filter(i=>bad.some(x=>x.b===S.br[i]))),dp=deliv(ip.filter(i=>bad.some(x=>x.b===S.br[i]))),names=bad.map(x=>D.branches[x.b]).join(' y ');
+    A.push({lv:'crit',score:90,t:`En ${names} la entrega a domicilio tarda ${grp(di.avg,0)} min en promedio`,p:`Las demás sucursales rondan ${grp(md,0)} min${dp.avg?`; en ${yp.tp} ${bad.length>1?'estas sucursales estaban':'estaba'} en ${grp(dp.avg,0)} min`:''}. El ${pct(di.late,0)} de sus entregas supera los 45 minutos.`,a:`Auditar la logística de reparto de ${names}: repartidores por turno, zonas de cobertura y tiempos de despacho, con meta de 35 minutos.`})}}}
+ /* Tendencia: distingue una caída de golpe (escalón) de un descenso gradual */
+ let stepped=false;
+ if(yp.mode==='year'&&P!=null&&yp.months.size>=6){const mm=[...yp.months].sort((a,b)=>a-b),mv=m=>sum(iy.filter(i=>S.mo[i]===m),i=>S.v[i]),lastP=sum(BASE.filter(i=>S.y[i]===P&&S.mo[i]===11),i=>S.v[i]),first=mv(mm[0]),last=mv(mm[mm.length-1]),step=ch(first,lastP),within=ch(last,first);
+  if(lastP&&step<=-0.15&&Math.abs(within)<Math.abs(step)){stepped=true;const br=[...new Set(iy.map(i=>S.br[i]))].map(b=>ch(sum(iy.filter(i=>S.br[i]===b),i=>S.v[i]),sum(ip.filter(i=>S.br[i]===b),i=>S.v[i]))).filter(x=>x!=null),lo=Math.min(...br),hi=Math.max(...br),all=hi<0;
+   A.push({lv:'alto',score:85,t:`Las ventas cayeron de golpe en ${MES[mm[0]]} de ${Y}${all?' en todas las sucursales':''}`,p:`Pasaron de ${usdc(lastP)} en dic de ${P} a ${usdc(first)} en ${MES[mm[0]]} de ${Y} (${sgn(step)}); en el resto del año la variación fue de ${sgn(within)}. ${all?`Todas las sucursales cayeron, entre ${sgn(hi)} y ${sgn(lo)}`:`Las sucursales variaron entre ${sgn(lo)} y ${sgn(hi)}`}. Una caída simultánea apunta a una causa común (precios, competencia, marketing o un cambio en el registro de ventas), no a la gestión de cada local.`,a:`Investigar qué cambió a nivel de cadena a fines de ${P} antes de exigir resultados a cada sucursal.`})}}
+ if(!stepped&&yp.mode==='year'&&yp.months.size>=6){const mm=[...yp.months].sort((a,b)=>a-b),cnt=mm.map(m=>iy.filter(i=>S.mo[i]===m).length);let dec=0;for(let k=1;k<cnt.length;k++)if(cnt[k]<cnt[k-1])dec++;
   if(dec>=cnt.length*0.7)A.push({lv:'alto',score:55,t:`Los pedidos bajan casi todos los meses de ${Y}`,p:`De ${grp(cnt[0])} pedidos en ${MES[mm[0]]} a ${grp(cnt[cnt.length-1])} en ${MES[mm[mm.length-1]]} (${sgn(ch(cnt[cnt.length-1],cnt[0]))}). La tendencia no muestra estacionalidad, sino un descenso sostenido.`,a:'Establecer una meta mensual de pedidos por sucursal y revisarla semanalmente con este tablero.'})}
  if(D.has.cli){const cl=cliSet(),C=D.C;const withAct=cl.filter(i=>C.activo[i]!=null);
   if(withAct.length){const inact=withAct.filter(i=>!C.activo[i]).length/withAct.length;const byC=new Map();for(const i of withAct){const k=C.ciudad[i]||'Sin ciudad';const o=byC.get(k)||{n:0,x:0};o.n++;if(!C.activo[i])o.x++;byC.set(k,o)}
    const arr=[...byC].map(([k,o])=>({k,r:o.x/o.n,n:o.n})).filter(o=>o.n>=20).sort((a,b)=>b.r-a.r);
    if(arr.length>1&&arr[0].r>inact*1.3){const w=arr[0];const mot=new Map();for(const i of withAct)if(!C.activo[i]&&(C.ciudad[i]||'Sin ciudad')===w.k&&C.motivo[i])mot.set(C.motivo[i],(mot.get(C.motivo[i])||0)+1);const tm=[...mot].sort((a,b)=>b[1]-a[1])[0];
-    A.push({lv:'alto',score:60,t:`${pct(w.r,0)} de los clientes de ${w.k} está inactivo`,p:`El promedio de la base es ${pct(inact,0)}.${tm?` El motivo más citado allí es «${tm[0]}».`:''}`,a:`Lanzar una campaña de reactivación dirigida a los clientes inactivos de ${w.k}, una vez corregida la causa operativa.`})}
+    A.push({lv:'medio',score:28,t:`${pct(w.r,0)} de los clientes de ${w.k} figura como inactivo en la base de clientes`,p:`El promedio de la base es ${pct(inact,0)}.${tm?` El motivo más citado allí es «${tm[0]}».`:''} Ojo: es un dato de la ficha del cliente; en las ventas se ve que la mayoría sigue comprando.`,a:`Lanzar una campaña de reactivación dirigida a los clientes inactivos de ${w.k}, una vez corregida la causa operativa.`})}
    const mot=new Map();let nm=0;for(const i of withAct)if(!C.activo[i]&&C.motivo[i]){mot.set(C.motivo[i],(mot.get(C.motivo[i])||0)+1);nm++}
-   if(nm){const s=[...mot].sort((a,b)=>b[1]-a[1]);A.push({lv:'medio',score:30,t:`El ${pct(inact,0)} de la cartera está inactiva; los motivos están repartidos`,p:`Principales causas: ${s.slice(0,3).map(([k,v])=>`${k} (${pct(v/nm,0)})`).join(', ')}. Ninguna domina, por lo que hace falta una respuesta combinada.`,a:'Registrar el motivo de baja en cada contacto y priorizar las causas controlables por la empresa (tiempo de espera y precio).'})}}
+   if(nm){const s=[...mot].sort((a,b)=>b[1]-a[1]);A.push({lv:'info',score:18,t:`La base de clientes marca un ${pct(inact,0)} de cartera inactiva; los motivos están repartidos`,p:`Principales causas registradas: ${s.slice(0,3).map(([k,v])=>`${k} (${pct(v/nm,0)})`).join(', ')}. Ninguna domina. Este estado viene de la ficha del cliente y no coincide con la recompra que muestran las ventas.`,a:'Registrar el motivo de baja en cada contacto y priorizar las causas controlables por la empresa (tiempo de espera y precio).'})}}
   const n1=npsIdx(cl.filter(i=>C.activo[i])),n0=npsIdx(cl.filter(i=>C.activo[i]===false));
   const segs=[...new Set(cl.map(i=>C.seg[i]))].map(s=>{const l=cl.filter(i=>C.seg[i]===s),t=l.map(i=>C.ticket[i]).filter(x=>x!=null);return {s,n:l.length,share:l.length/cl.length,tk:t.length?t.reduce((a,b)=>a+b,0)/t.length:null,nps:npsIdx(l)}}).filter(x=>x.n>=10);
   if(segs.length>1){const best=[...segs].sort((a,b)=>(b.tk||0)-(a.tk||0))[0];if(best.share<0.2)A.push({lv:'opp',score:50,t:`El segmento ${best.s} tiene el ticket más alto con solo ${pct(best.share,0)} de los clientes`,p:`Ticket promedio de US$ ${grp(best.tk,2)}${best.nps?` y satisfacción media de ${grp(best.nps.avg,1)} sobre 10`:''}. Es el cliente más rentable y el menos desarrollado.`,a:`Crear una oferta específica para ${best.s.toLowerCase()} (pedidos para empresas, facturación mensual, menú para reuniones) con un responsable comercial.`});
@@ -475,8 +514,12 @@ function alerts(){const A=[],D=DB,S=D.S,yp=yearPair();if(!yp)return A;const {Y,P
   if(F.city==='all'){const cc=new Map();for(const i of cl){const k=C.ciudad[i];if(k)cc.set(k,(cc.get(k)||0)+1)}const sv=by(iy,i=>D.cities[S.city[i]]),tv=tot(iy).v;let w=null;for(const [k,n] of cc){const a=n/cl.length,b=(sv.get(k)?.v||0)/tv;if(!w||Math.abs(a-b)>Math.abs(w.a-w.b))w={k,a,b}}
    if(w&&Math.abs(w.a-w.b)>0.1)A.push({lv:'info',score:15,t:`Clientes y ventas no se reparten igual por ciudad`,p:`${w.k} concentra el ${pct(w.a,0)} de los clientes registrados, pero genera el ${pct(w.b,0)} de las ventas. Puede deberse a clientes que compran en otra ciudad o a una ciudad mal registrada en la ficha.`,a:'Validar con el área de sistemas cómo se asigna la ciudad del cliente antes de usarla para segmentar campañas.'})}
   const lastU=C.ultima.filter(Boolean).reduce((a,b)=>b>a?b:a,null);if(lastU&&Math.floor(lastU.getTime()/864e5)>D.maxD+31)A.push({lv:'info',score:10,t:'La base de clientes registra compras posteriores a las ventas disponibles',p:`Última compra en clientes: ${fdate(Math.floor(lastU.getTime()/864e5))}; última venta registrada: ${fdate(D.maxD)}. Las dos bases no están cortadas a la misma fecha.`,a:'Exportar ventas y clientes con la misma fecha de corte para que los indicadores sean comparables.'})}
+ /* Descuentos: si unas pocas sucursales concentran los descuentos, se nombran (no es un problema de toda la cadena) */
  if(D.has.desc&&P!=null&&ip.length){const sh=l=>l.length?l.filter(i=>S.desc[i]>0).length/l.length:0,a=sh(iy),b=sh(ip);const tk=(l,f)=>{const x=l.filter(f);return x.length?sum(x,i=>S.v[i])/x.length:null};
-  if(a>b*1.3&&a>0.05)A.push({lv:'medio',score:45,t:`Los pedidos con descuento subieron de ${pct(b,0)} a ${pct(a,0)}`,p:`El ticket con descuento es US$ ${grp(tk(iy,i=>S.desc[i]>0),2)} frente a US$ ${grp(tk(iy,i=>!(S.desc[i]>0)),2)} sin descuento, y aun así ${tot(iy).v<tot(ip).v?'las ventas cayeron':'el volumen apenas creció'}.`,a:'Revisar la rentabilidad de cada promoción y limitar los descuentos del 15 % y 20 % a objetivos concretos (reactivación, días de baja demanda).'})}
+  const bs=[...new Set(iy.map(i=>S.br[i]))].map(br=>({br,s:sh(iy.filter(i=>S.br[i]===br))})),md=[...bs].map(x=>x.s).sort((x,y)=>x-y)[Math.floor(bs.length/2)],hot=bs.filter(x=>x.s>Math.max(md*2,md+0.15));
+  if(hot.length&&hot.length<bs.length/2){const inH=i=>hot.some(x=>x.br===S.br[i]),hi=iy.filter(inH),ro=iy.filter(i=>!inH(i)),hp=ip.filter(inH),rp=ip.filter(i=>!inH(i)),names=hot.map(x=>D.branches[x.br]).join(' y '),deep=hi.filter(i=>S.desc[i]>=15).length/hi.length,th=tot(hi),tr=tot(ro);
+   A.push({lv:'alto',score:75,t:`${names} ${hot.length>1?'concentran':'concentra'} los descuentos: ${pct(sh(hi),0)} de sus pedidos frente a ${pct(sh(ro),0)} en el resto`,p:`El ${pct(deep,0)} de sus pedidos lleva 15 % o 20 % de descuento; en ${yp.tp} ${hot.length>1?'estaban':'estaba'} en ${pct(sh(hp),0)} de pedidos con descuento. Su margen es ${pct(th.mg)} frente a ${pct(tr.mg)} del resto, su ticket US$ ${grp(th.tk,2)} frente a US$ ${grp(tr.tk,2)}, y su venta varió ${sgn(ch(th.v,tot(hp).v))} frente a ${sgn(ch(tr.v,tot(rp).v))}. Los descuentos no frenaron la caída.`,a:`Volver a la política de descuentos de la cadena (máximo 10 %) en ${names} y revisar quién autorizó el cambio.`})}
+  else if(a>b*1.3&&a>0.05)A.push({lv:'medio',score:45,t:`Los pedidos con descuento subieron de ${pct(b,0)} a ${pct(a,0)}`,p:`El ticket con descuento es US$ ${grp(tk(iy,i=>S.desc[i]>0),2)} frente a US$ ${grp(tk(iy,i=>!(S.desc[i]>0)),2)} sin descuento, y aun así ${tot(iy).v<tot(ip).v?'las ventas cayeron':'el volumen apenas creció'}.`,a:'Revisar la rentabilidad de cada promoción y limitar los descuentos del 15 % y 20 % a objetivos concretos (reactivación, días de baja demanda).'})}
  if(D.has.prod){const Pd=D.P;const inact=by(iy,i=>S.prod[i]>=0&&!Pd.activo[S.prod[i]]?S.prod[i]:null);if(inact.size){let v=0;for(const o of inact.values())v+=o.v;
    A.push({lv:'medio',score:42,t:`${inact.size} producto${inact.size>1?'s':''} marcado${inact.size>1?'s':''} como inactivo${inact.size>1?'s':''} siguen vendiéndose`,p:`${[...inact.keys()].map(p=>Pd.nombre[p]+(Pd.tam[p]&&Pd.tam[p]!=='Único'?' '+Pd.tam[p]:'')).join(', ')}: ${usdc(v)} en ${yp.tc}. El catálogo no refleja lo que realmente se vende.`,a:'Decidir si se reactivan en el catálogo o se retiran del punto de venta, y actualizar la base maestra de productos.'})}
   const pm=by(BASE,i=>S.prod[i]>=0?S.prod[i]:null),arr=[...pm].map(([p,o])=>({p,v:o.v,mg:o.uOk?o.u/o.uOk:null})).filter(x=>x.mg!=null);
@@ -505,7 +548,7 @@ function yearsIn(idx){return [...new Set(idx.map(i=>DB.S.y[i]))].sort()}
 
 /* ---------- Render ---------- */
 let VIEW='resumen';
-function render(){if(!DB)return;$('#srcline').textContent=SRC;const r={resumen:rResumen,ventas:()=>{rVentas();rSemana()},asistente:rAsistente,analisis:rAnalisis,productos:rProductos,clientes:()=>{rConc();rClientes()},operacion:rOperacion,datos:rDatos}[VIEW];r&&r()}
+function render(){if(!DB)return;$('#srcline').textContent=SRC;const r={resumen:rResumen,sucursales:rSucursales,ventas:()=>{rVentas();rSemana()},asistente:rAsistente,analisis:rAnalisis,productos:rProductos,clientes:()=>{rConc();rClientes()},operacion:rOperacion,datos:rDatos}[VIEW];r&&r()}
 function empty(){return CUR.length===0}
 function kpi(l,v,d,dir){return `<div class="kpi"><div class="l">${esc(l)}</div><div class="v">${v}</div><div class="d ${dir||''}">${d||'&nbsp;'}</div></div>`}
 const dirOf=(x,inv)=>x==null?'':Math.abs(x)<0.005?'flat':(x>0?'up ':'down ')+((x>0)!==!!inv?'good':'bad');
@@ -624,6 +667,76 @@ function rOperacion(){const S=DB.S;if(empty())return;
 function rDatos(){const D=DB;$('#status').innerHTML=`<p style="margin:0">${esc(SRC)}</p><table style="margin-top:8px"><tbody><tr><td>Transacciones</td><td class="n">${grp(D.S.n)}</td></tr><tr><td>Periodo</td><td class="n">${fdate(D.minD)} – ${fdate(D.maxD)}</td></tr><tr><td>Ciudades / sucursales</td><td class="n">${D.cities.length} / ${D.branches.length}</td></tr><tr><td>Productos</td><td class="n">${grp(D.P.id.length)}</td></tr><tr><td>Clientes</td><td class="n">${grp(D.C.id.length)}</td></tr></tbody></table>`;$('#quality').innerHTML=(D.quality||[]).map(q=>`<li><span class="tag"><i style="background:${LV[q[0]][1]}"></i>${LV[q[0]][0]}</span><b>${esc(q[1])}</b><p>${esc(q[2])}</p></li>`).join('')}
 
 /* =====================================================================
+   SUCURSALES: comparativo con semáforos, qué las diferencia, plan de acción
+   y ficha por local. Compara todas las sucursales (ignora el filtro de
+   sucursal, respeta los demás) en el periodo analizado frente al anterior.
+   ===================================================================== */
+const BM=[ // indicador, etiqueta, formato, ¿más es mejor?, tipo de comparación, tolerancia
+ ['v','Ventas',x=>usdc(x),true,'rel',0.03],['var','Variación',x=>sgn(x),true,'abs',0.03],['n','Transacciones',x=>grp(x),true,'rel',0.03],
+ ['tk','Ticket',x=>'US$ '+grp(x,2),true,'rel',0.03],['mg','Margen',x=>pct(x),true,'abs',0.01],['desc','Pedidos con descuento',x=>pct(x,0),false,'abs',0.05],
+ ['deep','Descuento 15–20 %',x=>pct(x,0),false,'abs',0.05],['ent','Entrega (min)',x=>x==null?'–':grp(x,1),false,'rel',0.1],['late','Entregas >45 min',x=>pct(x,0),false,'abs',0.05],
+ ['prep','Preparación (min)',x=>x==null?'–':grp(x,1),false,'rel',0.05],['dshare','Venta a domicilio',x=>pct(x,0),true,'abs',0.05],['freq','Compras por cliente',x=>grp(x,1),true,'rel',0.05],['ret','Recompra',x=>pct(x,0),true,'abs',0.03]];
+function brData(){const D=DB,S=D.S;const sv={br:F.br,B:BASE,C:CUR};F.br='all';BASE=rowsBase();CUR=BASE.filter(i=>S.day[i]>=F.from&&S.day[i]<=F.to);const yp=yearPair();const iy=yp?yp.iy:CUR,ip=yp&&yp.P!=null?yp.ip:[],base=BASE;F.br=sv.br;BASE=sv.B;CUR=sv.C;
+ const g=new Map();for(const i of iy){const b=S.br[i];if(!g.has(b))g.set(b,{y:[],p:[]});g.get(b).y.push(i)}for(const i of ip){const b=S.br[i];if(g.has(b))g.get(b).p.push(i)}
+ const st=[...g].map(([b,{y,p}])=>{const o=tot(y),op=tot(p),d=deliv(y),cy=new Set(y.map(i=>S.cid[i]).filter(c=>c>=0)),cp=new Set(p.map(i=>S.cid[i]).filter(c=>c>=0));let k=0;for(const c of cp)if(cy.has(c))k++;
+  let pr=0,pn=0,gross15=0,dv=0;for(const i of y){if(S.prep[i]===S.prep[i]){pr+=S.prep[i];pn++}if(S.desc[i]>=15)gross15+=S.v[i]/(1-S.desc[i]/100)*(S.desc[i]-10)/100;if(S.ent[i]>0)dv+=S.v[i]}
+  return {b,name:D.branches[b],y,p,v:o.v,u:o.u,n:o.n,tk:o.tk,mg:o.mg,vp:op.v,var:p.length?ch(o.v,op.v):null,nvar:p.length?ch(o.n,op.n):null,desc:D.has.desc?y.filter(i=>S.desc[i]>0).length/y.length:null,deep:D.has.desc?y.filter(i=>S.desc[i]>=15).length/y.length:null,
+   ent:d.avg,late:d.late,prep:pn?pr/pn:null,dshare:o.v?dv/o.v:null,dv,freq:cy.size?y.length/cy.size:null,ret:cp.size?k/cp.size:null,nc:cy.size,save15:gross15}}).sort((a,b)=>b.v-a.v);
+ const avg={};for(const [k] of BM){const xs=st.map(s=>s[k]).filter(x=>x!=null&&isFinite(x));avg[k]=xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null}
+ return {st,avg,yp,base}}
+function light(k,x,avg){const m=BM.find(q=>q[0]===k);if(!m||x==null||avg==null)return '';const [,,,hb,kind,tol]=m;const d=kind==='rel'?(avg?x/avg-1:0):x-avg;if(Math.abs(d)<=tol)return '';return (d>0)===hb?'good':'bad'}
+function brActions(s,R){const {st,avg}=R,o=st.filter(x=>x!==s),oa=k=>{const xs=o.map(x=>x[k]).filter(x=>x!=null);return xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null},A=[];
+ const medEnt=[...st].map(x=>x.ent).filter(x=>x!=null).sort((a,b)=>a-b)[Math.floor(st.length/2)];let discRule=false;
+ if(s.desc!=null&&s.desc>oa('desc')+0.15){discRule=true;A.push({br:s.name,prioridad:'Alta',area:'Descuentos',accion:'Volver a la política de descuentos de la cadena (máximo 10 %) y revisar quién autorizó el cambio.',hallazgo:`${pct(s.desc,0)} de sus pedidos lleva descuento (${pct(s.deep,0)} con 15 % o 20 %) frente a ${pct(oa('desc'),0)} en las demás sucursales; margen de ${pct(s.mg)} frente a ${pct(oa('mg'))}.`,resp:'Gerente de sucursal y Dirección comercial',imp:s.save15,impacto:`Unos ${usd(s.save15)} de utilidad si esas ventas se mantienen con un 10 % de descuento.`})}
+ if(s.ent!=null&&medEnt&&s.ent>medEnt*1.2)A.push({br:s.name,prioridad:'Alta',area:'Reparto',accion:'Plan de reparto con meta de 35 minutos: repartidores por turno, zonas de cobertura y control diario de tiempos.',hallazgo:`La entrega a domicilio tarda ${grp(s.ent,0)} min frente a ${grp(medEnt,0)} en la mayoría de los locales; el ${pct(s.late,0)} supera los 45 minutos.`,resp:'Operaciones (reparto)',imp:s.dv*0.1,impacto:`Recuperar un 10 % de su venta a domicilio equivale a unos ${usd(s.dv*0.1)}.`});
+ if(s.var!=null&&avg.var!=null&&s.var<avg.var-0.03)A.push({br:s.name,prioridad:'Media',area:'Ventas',accion:'Revisión comercial mensual con el gerente: meta de transacciones por semana y seguimiento con este tablero.',hallazgo:`Su venta varió ${sgn(s.var)} frente a ${sgn(avg.var)} del promedio de sucursales.`,resp:'Gerente de sucursal',imp:(avg.var-s.var)*s.vp,impacto:`Igualar la variación promedio supone unos ${usd((avg.var-s.var)*s.vp)} de venta.`});
+ if(s.tk!=null&&s.tk<oa('tk')*0.97&&!discRule)A.push({br:s.name,prioridad:'Media',area:'Ticket',accion:'Venta sugerida en caja y en la app: bebida o postre con cada pizza.',hallazgo:`Ticket de US$ ${grp(s.tk,2)} frente a US$ ${grp(oa('tk'),2)} de las demás sucursales.`,resp:'Gerente de sucursal',imp:(oa('tk')-s.tk)*s.n*0.5,impacto:`Cerrar la mitad de la diferencia de ticket aporta unos ${usd((oa('tk')-s.tk)*s.n*0.5)}.`});
+ if(s.freq!=null&&s.freq<oa('freq')*0.95)A.push({br:s.name,prioridad:'Media',area:'Recompra',accion:'Programa local de recompra: beneficio en la siguiente compra y recordatorios a clientes frecuentes.',hallazgo:`${grp(s.freq,1)} compras por cliente frente a ${grp(oa('freq'),1)} en las demás sucursales.`,resp:'Gerente de sucursal y Marketing',imp:(oa('freq')-s.freq)*s.nc*s.tk,impacto:`Igualar la frecuencia del resto supone unos ${usd((oa('freq')-s.freq)*s.nc*s.tk)}.`});
+ if(s.mg!=null&&s.mg<oa('mg')-0.01&&!discRule)A.push({br:s.name,prioridad:'Media',area:'Margen',accion:'Revisar costos, mermas y precios aplicados en el local.',hallazgo:`Margen de ${pct(s.mg)} frente a ${pct(oa('mg'))} del resto.`,resp:'Gerente de sucursal y Finanzas',imp:(oa('mg')-s.mg)*s.v,impacto:`Igualar el margen del resto aporta unos ${usd((oa('mg')-s.mg)*s.v)} de utilidad.`});
+ const best=[...st].filter(x=>x.var!=null).sort((a,b)=>b.var-a.var)[0];
+ if(best===s&&st.length>2)A.push({br:s.name,prioridad:'Baja',area:'Buenas prácticas',accion:'Documentar qué hace distinto este local y compartirlo con las demás sucursales.',hallazgo:`Es la sucursal que mejor resistió: ${sgn(s.var)} frente a ${sgn(avg.var)} del promedio.`,resp:'Dirección comercial',imp:0,impacto:'Sirve de referencia para los planes de las demás sucursales.'});
+ if(!A.length)A.push({br:s.name,prioridad:'Baja',area:'Seguimiento',accion:'Mantener las prácticas actuales y revisar los indicadores cada mes.',hallazgo:'Sus indicadores están en línea con el promedio de las sucursales.',resp:'Gerente de sucursal',imp:0,impacto:'Sin brecha relevante frente al promedio.'});
+ return A}
+let BRSEL=null;
+function rSucursales(){const D=DB,S=D.S;if(empty()){$('#brHead').textContent='No hay ventas con estos filtros';return}const R=brData(),{st,avg,yp}=R;if(!st.length)return;
+ let goal=0;try{goal=+(localStorage.getItem('sfcp-meta')||0)}catch(e){}$('#brGoal').value=goal;
+ const per=yp&&yp.P!=null?`${yp.tc} frente a ${yp.tp}`:'periodo filtrado (sin periodo anterior para comparar)';
+ // Plan de acción
+ const ord={Alta:0,Media:1,Baja:2};let plan=st.flatMap(s=>brActions(s,R));
+ if(st.length>2&&st.every(s=>s.var!=null&&s.var<0)){const lost=st.reduce((a,s)=>a+(s.vp-s.v),0);plan.unshift({br:'Toda la cadena',prioridad:'Alta',area:'Causa común',accion:'Investigar la causa común de la caída antes de exigir resultados a cada local (precios, competencia, marketing o registro de ventas).',hallazgo:`Todas las sucursales cayeron, entre ${sgn(Math.max(...st.map(s=>s.var)))} y ${sgn(Math.min(...st.map(s=>s.var)))}.`,resp:'Dirección general',imp:lost,impacto:`En juego: ${usd(lost)} de venta perdida en el periodo.`})}
+ plan.sort((a,b)=>ord[a.prioridad]-ord[b.prioridad]||b.imp-a.imp);
+ const alta=new Map();for(const a of plan)if(a.prioridad==='Alta'&&a.br!=='Toda la cadena')alta.set(a.br,(alta.get(a.br)||0)+1);const prob=[...alta].filter(x=>x[1]>=2).map(x=>x[0]);
+ const best=[...st].filter(x=>x.var!=null).sort((a,b)=>b.var-a.var)[0]||[...st].sort((a,b)=>b.u-a.u)[0];
+ $('#brHead').textContent=prob.length?`${prob.join(' y ')} ${prob.length>1?'concentran':'concentra'} los problemas de práctica; ${best.name} es la referencia`:`Las sucursales se comportan de forma parecida; ${best.name} es la referencia`;
+ $('#brSub').textContent=`${st.length} sucursales · ${per} · el filtro de sucursal no se aplica en esta vista para poder comparar`;
+ // Comparativo
+ const cols=['v','var','n','tk','mg','desc','deep','ent','late','prep','dshare','freq','ret'].filter(k=>st.some(s=>s[k]!=null));
+ let h='<thead><tr><th>Sucursal</th>'+cols.map(k=>`<th class="n">${BM.find(q=>q[0]===k)[1]}</th>`).join('')+(yp&&yp.P!=null?'<th class="n">Brecha vs meta</th>':'')+'</tr></thead><tbody>';
+ for(const s of st){h+=`<tr data-b="${s.b}" class="${s.b===BRSEL?'sel':''}"><td>${esc(s.name)}</td>`+cols.map(k=>{const m=BM.find(q=>q[0]===k);return `<td class="n ${light(k,s[k],avg[k])}">${m[2](s[k])}</td>`}).join('');
+  if(yp&&yp.P!=null){const gap=s.v-s.vp*(1+goal/100);h+=`<td class="n ${gap<0?'bad':'good'}">${gap<0?'−':'+'}${usdc(Math.abs(gap))}</td>`}h+='</tr>'}
+ h+='<tr><td><b>Promedio</b></td>'+cols.map(k=>`<td class="n"><b>${BM.find(q=>q[0]===k)[2](avg[k])}</b></td>`).join('')+(yp&&yp.P!=null?'<td></td>':'')+'</tr></tbody>';
+ $('#tbBrCmp').innerHTML=h;
+ // Qué las diferencia
+ const diff=cols.filter(k=>!['v','n','var'].includes(k)).map(k=>{const m=BM.find(q=>q[0]===k),xs=st.filter(s=>s[k]!=null);if(xs.length<2)return null;const vals=xs.map(s=>s[k]),mx=Math.max(...vals),mn=Math.min(...vals),spread=m[4]==='rel'?(avg[k]?(mx-mn)/Math.abs(avg[k]):0):mx-mn;
+  const out=xs.filter(s=>light(k,s[k],avg[k])==='bad').map(s=>s.name);return {k,l:m[1],m,mx,mn,rel:spread>m[5]*2,out}}).filter(Boolean);
+ const yes=diff.filter(d=>d.rel),no=diff.filter(d=>!d.rel);
+ $('#brDiff').innerHTML=yes.map(d=>`<li><span class="tag"><i style="background:var(--crit)"></i>Marca diferencias</span><b>${esc(d.l)}: de ${d.m[2](d.mn)} a ${d.m[2](d.mx)}</b><p>${d.out.length?'Fuera de rango: '+esc(d.out.join(', '))+'.':'Hay dispersión entre locales.'}</p></li>`).join('')+(no.length?`<li><span class="tag"><i style="background:var(--prev)"></i>Igual en todas</span><b>${esc(no.map(d=>d.l.toLowerCase()).join(', '))}</b><p>Estos indicadores son parecidos en todos los locales: no explican las diferencias de resultado.</p></li>`:'');
+ // Plan
+ $('#tbPlan').innerHTML='<thead><tr><th>Sucursal</th><th>Acción</th><th>Prioridad</th><th>Responsable</th><th class="n">Impacto estimado</th></tr></thead><tbody>'+plan.filter(a=>a.prioridad!=='Baja'||a.area==='Buenas prácticas').map(a=>`<tr><td>${esc(a.br)}</td><td>${esc(a.accion)}</td><td><span class="prio ${a.prioridad}">${a.prioridad}</span></td><td>${esc(a.resp)}</td><td class="n">${a.imp?usdc(a.imp):'–'}</td></tr>`).join('')+'</tbody>';
+ // Ficha
+ if(BRSEL==null||!st.some(s=>s.b===BRSEL))BRSEL=(prob.length?st.find(s=>s.name===prob[0]):[...st].sort((a,b)=>(a.var??0)-(b.var??0))[0]).b;
+ $('#brSel').innerHTML=st.map(s=>`<option value="${s.b}" ${s.b===BRSEL?'selected':''}>${esc(s.name)}</option>`).join('');
+ const s=st.find(x=>x.b===BRSEL);$('#brTitle').textContent='Ficha: '+s.name;
+ const kp=[['v','Ventas',usdc(s.v),s.var!=null?`${sgn(s.var)} vs periodo anterior`:''],['mg','Margen bruto',pct(s.mg),`Promedio ${pct(avg.mg)}`],['tk','Ticket promedio','US$ '+grp(s.tk,2),`Promedio US$ ${grp(avg.tk,2)}`],['n','Transacciones',grp(s.n),s.nvar!=null?`${sgn(s.nvar)} vs periodo anterior`:''],['desc','Pedidos con descuento',pct(s.desc,0),`Promedio ${pct(avg.desc,0)}`],['ent','Entrega a domicilio',s.ent!=null?grp(s.ent,1)+' min':'–',`Promedio ${grp(avg.ent,1)} min`],['freq','Compras por cliente',grp(s.freq,1),`Promedio ${grp(avg.freq,1)}`],['ret','Recompra',pct(s.ret,0),`Promedio ${pct(avg.ret,0)}`]];
+ $('#brKpis').innerHTML=kp.map(([k,l,v,d])=>{const c=light(k==='v'?'var':k,k==='v'?s.var:s[k],avg[k==='v'?'var':k]);return kpi(l,v,d,c?(c==='good'?'okc':'badc'):'')}).join('');
+ const keys=[...new Set(R.base.filter(i=>S.day[i]>=F.from&&S.day[i]<=F.to).map(i=>S.y[i]*12+S.mo[i]))].sort((a,b)=>a-b);const mb=new Map(),ma=new Map();for(const i of R.base){if(S.day[i]<F.from||S.day[i]>F.to)continue;const k=S.y[i]*12+S.mo[i];ma.set(k,(ma.get(k)||0)+S.v[i]);if(S.br[i]===s.b)mb.set(k,(mb.get(k)||0)+S.v[i])}
+ draw('chBrTrend',{type:'line',data:{labels:keys.map(k=>MES[k%12]+' '+String(Math.floor(k/12)).slice(2)),datasets:[{label:s.name,data:keys.map(k=>mb.get(k)||0),borderColor:TH.s[0],backgroundColor:TH.s[0],borderWidth:2.5,pointRadius:0,pointHoverRadius:5,tension:.2},{label:'Promedio de sucursales',data:keys.map(k=>(ma.get(k)||0)/st.length),borderColor:TH.s[1],backgroundColor:TH.s[1],borderDash:[5,4],borderWidth:2,pointRadius:0,pointHoverRadius:5,tension:.2}]},
+  options:{interaction:{mode:'index',intersect:false},scales:{y:{...axUSD,beginAtZero:true},x:{...axNo,ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:narrow()?6:12}}},plugins:{tooltip:ttUSD,legend:{position:'top',align:'start'}}}});
+ const prK=['mg','tk','desc','deep','ent','late','prep','dshare','freq','ret'].filter(k=>s[k]!=null);
+ $('#tbBrPr').innerHTML='<thead><tr><th>Indicador</th><th class="n">Local</th><th class="n">Promedio</th><th class="n">Mejor</th></tr></thead><tbody>'+prK.map(k=>{const m=BM.find(q=>q[0]===k),xs=st.filter(x=>x[k]!=null),b=[...xs].sort((a,c)=>m[3]?c[k]-a[k]:a[k]-c[k])[0];return `<tr><td>${esc(m[1])}</td><td class="n ${light(k,s[k],avg[k])}">${m[2](s[k])}</td><td class="n">${m[2](avg[k])}</td><td class="n">${m[2](b[k])} <span class="note">${esc(b.name)}</span></td></tr>`}).join('')+'</tbody>';
+ $('#brPlan').innerHTML=brActions(s,R).map((a,k)=>`<div class="reco"><div class="top"><span class="prio ${a.prioridad}">Prioridad ${a.prioridad.toLowerCase()}</span><span class="pill">${esc(a.area)}</span><span class="pill">${esc(a.resp)}</span></div><b>${k+1}. ${esc(a.accion)}</b><p><span>Hallazgo:</span> ${esc(a.hallazgo)}</p><p><span>Impacto esperado:</span> ${esc(a.impacto)}</p></div>`).join('')}
+
+/* =====================================================================
    ASISTENTE DE IA
    Tres niveles, en este orden:
    1) Dentro de Claude: capacidad «sample» de la página (sin llave).
@@ -670,6 +783,7 @@ function ctxText(){const D=DB,S=D.S,t=tot(CUR),yp=yearPair(),L=[];const fmtG=(M,
  if(D.has.cli){const C=D.C,cl=cliSet(),segs=[...new Set(cl.map(i=>C.seg[i]))];L.push('Base de clientes por segmento: '+segs.map(s=>{const l=cl.filter(i=>C.seg[i]===s),a=l.filter(i=>C.activo[i]!=null),n=npsIdx(l);return `${s}: ${l.length} clientes, ${pct(a.length?a.filter(i=>C.activo[i]).length/a.length:null,0)} activos, satisfacción ${n?grp(n.avg,1):'–'}/10`}).join('; '));
   const mo=new Map();for(const i of cl)if(C.motivo[i])mo.set(C.motivo[i],(mo.get(C.motivo[i])||0)+1);if(mo.size)L.push('Motivos de pérdida de clientes: '+[...mo].sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k} ${v}`).join('; '))}
  const pa=pareto(CUR);if(pa.n)L.push(`Concentración: el ${grp(pa.k80,0)} % de los clientes genera el 80 % de la venta.`);
+ {const R=brData();L.push('Prácticas por sucursal (periodo analizado): '+R.st.map(s=>`${s.name}: ${pct(s.desc,0)} pedidos con descuento (${pct(s.deep,0)} de 15-20 %), entrega ${s.ent!=null?grp(s.ent,1):'–'} min (${pct(s.late,0)} sobre 45), preparación ${s.prep!=null?grp(s.prep,1):'–'} min, compras por cliente ${grp(s.freq,1)}, recompra ${pct(s.ret,0)}`).join('; '))}
  L.push('Alertas del tablero: '+alerts().slice(0,8).map(a=>a.t).join('; '));
  L.push('Calidad de datos: '+(DB.quality||[]).filter(q=>q[0]!=='info'&&q[0]!=='opp').map(q=>q[1]+': '+q[2]).join(' '));
  return L.join('\n').slice(0,14000)}
@@ -798,7 +912,7 @@ function rAnalisis(){const D=DB,S=D.S,P=D.P,el=$('#analisis');if(empty()){el.inn
  h+=`<p class="note">Datos: ${esc(filterText())}. Ventas totales ${usd(t.v)}, utilidad bruta ${usd(t.u)}, margen ${pct(t.mg)}, ${grp(t.n)} transacciones y ticket promedio de US$ ${grp(t.tk,2)}.</p>`;
  h+=`<h3>1. Resumen ejecutivo: cinco hallazgos principales</h3><ol>${A.slice(0,5).map(a=>`<li><b>${esc(a.t)}.</b> ${esc(a.p)}</li>`).join('')}</ol>${noteBox('hallazgos')}`;
  const bt=branchTable();if(bt.length>1){const b=bt[0],w=bt[bt.length-1];h+=`<h3>2. Sucursal con mejor y peor desempeño</h3><p><b>Mejor: ${esc(b.n)}</b>, con la mayor utilidad bruta (${usd(b.u)}), ventas de ${usd(b.v)}, margen de ${pct(b.mg)} y ticket de US$ ${grp(b.tk,2)}${b.d!=null?`; variación de ventas ${sgn(b.d)}`:''}.</p><p><b>Peor: ${esc(w.n)}</b>, con la menor utilidad (${usd(w.u)}), ventas de ${usd(w.v)}, margen de ${pct(w.mg)} y ticket de US$ ${grp(w.tk,2)}${w.d!=null?`; variación de ventas ${sgn(w.d)}`:''}. La diferencia entre ambas es de ${usd(b.u-w.u)} de utilidad.</p>`;
-  const bd=bt.filter(x=>x.d!=null).sort((a,b)=>a.d-b.d);if(bd.length>1)h+=`<p>Por evolución, la que más cayó es ${esc(bd[0].n)} (${sgn(bd[0].d)}) y la que mejor resistió, ${esc(bd[bd.length-1].n)} (${sgn(bd[bd.length-1].d)}).</p>`;h+=noteBox('sucursales')}
+  const bd=bt.filter(x=>x.d!=null).sort((a,b)=>a.d-b.d);if(bd.length>1)h+=`<p>Por evolución, la que más cayó es ${esc(bd[0].n)} (${sgn(bd[0].d)}) y la que mejor resistió, ${esc(bd[bd.length-1].n)} (${sgn(bd[bd.length-1].d)}).</p>`;{const R=brData(),ws=R.st.find(x=>x.name===w.n);if(ws){const ac=brActions(ws,R).filter(a=>a.prioridad!=='Baja');if(ac.length)h+=`<p><b>Qué explica el resultado de ${esc(w.n)}:</b> ${ac.map(a=>esc(a.hallazgo)).join(' ')} La ficha de la pestaña Sucursales detalla el plan de acción del local.</p>`}}h+=noteBox('sucursales')}
  if(D.has.prod){const pm=[...by(CUR,i=>S.prod[i]>=0?S.prod[i]:null)].map(([p,o])=>({p,o,mg:o.uOk?o.u/o.uOk:null})),nm=p=>P.nombre[p]+(P.tam[p]&&P.tam[p]!=='Único'?' '+P.tam[p]:''),top=[...pm].sort((a,b)=>b.o.u-a.o.u).slice(0,5),bot=[...pm].sort((a,b)=>a.o.u-b.o.u).slice(0,5),ina=pm.filter(x=>!P.activo[x.p]);
   h+=`<h3>3. Productos más rentables y productos a revisar</h3><p><b>Mayor utilidad:</b> ${top.map(x=>`${esc(nm(x.p))} (${usd(x.o.u)}, margen ${pct(x.mg)})`).join('; ')}.</p><p><b>A revisar por bajo desempeño:</b> ${bot.map(x=>`${esc(nm(x.p))} (${usd(x.o.u)}, margen ${pct(x.mg)})`).join('; ')}.${ina.length?` También deben revisarse ${ina.map(x=>esc(nm(x.p))).join(', ')}, que figuran como inactivos pero siguen vendiéndose.`:''}</p>${noteBox('productos')}`}
  if(D.has.cli){const sg=segStats().sort((a,b)=>b.share-a.share);if(sg.length){const b=bestSeg(sg),vcs=sg.map(x=>x.vc).filter(x=>x!=null),spread=vcs.length?Math.max(...vcs)/Math.min(...vcs)-1:0;
@@ -838,7 +952,7 @@ async function saveFile(name,text,type){const blob=new Blob(['﻿'+text],{type})
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('Si la descarga no comienza, use «Copiar encabezados»')}
 
 /* ---------- Navegación entre pestañas (#resumen, #ventas, …) ---------- */
-const VIEWS=['resumen','ventas','productos','clientes','operacion','asistente','analisis','datos'];
+const VIEWS=['resumen','sucursales','ventas','productos','clientes','operacion','asistente','analisis','datos'];
 function route(){const h=location.hash.slice(1);VIEW=VIEWS.includes(h)?h:'resumen';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+VIEW));document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+VIEW)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  $('#filters').style.display=VIEW==='datos'?'none':'';requestAnimationFrame(render)}
@@ -857,6 +971,10 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 async function copy(txt,ok){try{await navigator.clipboard.writeText(txt);toast(ok)}catch(e){toast('No se pudo copiar en este navegador')}}
 $('#copyBrief').addEventListener('click',()=>{const A=alerts();copy(`San Francisco Crust Pizza — resumen (${filterText()})\n\n`+A.map((a,k)=>`${k+1}. [${LV[a.lv][0]}] ${a.t}\n   ${a.p}\n   Acción sugerida: ${a.a}`).join('\n\n'),'Resumen copiado al portapapeles')});
 
+/* ---------- Sucursales: selección de ficha y meta ---------- */
+$('#brSel').addEventListener('change',e=>{BRSEL=+e.target.value;render()});
+$('#tbBrCmp').addEventListener('click',e=>{const tr=e.target.closest('tr[data-b]');if(!tr)return;BRSEL=+tr.dataset.b;render();$('#ficha').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('#brGoal').addEventListener('change',e=>{const g=Math.max(-100,Math.min(200,+e.target.value||0));try{localStorage.setItem('sfcp-meta',String(g))}catch(err){}render()});
 /* ---------- Asistente: botones y chat ---------- */
 $('#btnRecoRules').addEventListener('click',()=>{RECOS={src:'reglas',list:ruleRecos(),stale:false};drawRecos();toast('Recomendaciones del motor de reglas')});
 $('#btnRecoIA').addEventListener('click',async()=>{const b=$('#btnRecoIA');b.disabled=true;b.textContent='Generando…';
