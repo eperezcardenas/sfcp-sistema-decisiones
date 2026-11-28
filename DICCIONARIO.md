@@ -91,3 +91,9 @@ Todos los indicadores se calculan sobre las ventas que cumplen los filtros aplic
 | Clientes activos | Clientes con ClienteActivo = Sí ÷ clientes con dato |
 | Índice NPS | (% de promotores con 9–10) − (% de detractores con 0–6), sobre la base de clientes filtrada |
 | Impactos de las recomendaciones | Estimaciones simples, con los demás factores constantes: por ejemplo, la mitad de la brecha de utilidad con el promedio de sucursales, o el ahorro de reducir al 10 % los descuentos de 15 % y 20 % |
+| Comparativo de sucursales (semáforo) | Cada indicador del local frente al promedio simple de las sucursales. Verde si es mejor y rojo si es peor más allá de una tolerancia: 3 % en ventas, transacciones y ticket; 1 punto en margen; 5 puntos en descuentos y entregas tardías; 10 % en minutos de entrega |
+| Pedidos con descuento por sucursal | Transacciones con descuento mayor que 0 ÷ transacciones del local; «Descuento 15–20 %» cuenta solo los de 15 % y 20 % |
+| Compras por cliente | Transacciones del local ÷ clientes distintos que compraron en él en el periodo |
+| Recompra | Clientes que compraron en el local en el periodo anterior y volvieron a comprar en el actual ÷ clientes del periodo anterior |
+| Brecha frente a la meta | Venta actual − venta del periodo anterior × (1 + meta de crecimiento %) |
+| Impacto de las acciones por sucursal | Descuentos: utilidad que se recupera si los descuentos de 15 % y 20 % pasan al 10 %. Reparto: 10 % de la venta a domicilio del local. Ventas: diferencia con la variación promedio × venta anterior. Ticket: mitad de la diferencia con el ticket del resto × transacciones |

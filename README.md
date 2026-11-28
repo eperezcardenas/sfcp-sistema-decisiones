@@ -1,6 +1,6 @@
 # San Francisco Crust Pizza · Sistema inteligente de apoyo a la toma de decisiones
 
-Tablero comercial interactivo con indicadores, filtros globales, carga de nuevas bases de datos, asistente de IA (recomendaciones y chat) y análisis del caso.
+Tablero comercial interactivo con indicadores, vista comparativa por sucursal con plan de acción, filtros globales, carga de nuevas bases de datos, asistente de IA (recomendaciones y chat) y análisis del caso.
 
 Máster en Dirección Comercial y Ventas · Sistemas de Información para la Toma de Decisiones Comerciales · Lote 5, grupo 8 (Adriana Duran, Lisi La Rosa y Érika Pérez).
 

@@ -11,6 +11,7 @@
 | Filtros por fecha, ciudad, sucursal, segmento y producto | Barra superior, más periodo rápido, categoría, canal y método de pago | Cumple |
 | Cargar una nueva base de ventas sin modificar el código, con actualización automática | *Cargar datos* (Excel o CSV), o sustituir `data/ventas.xlsx` en el sitio publicado | Cumple |
 | Asistente de IA con recomendaciones a partir del dashboard | *Asistente IA*: Claude por función protegida o dentro de Claude, con motor de reglas de respaldo | Cumple |
+| Análisis de sucursales: mejor y peor desempeño, prácticas a corregir en cada local | Pestaña *Sucursales*: comparativo con semáforos, qué diferencia a los locales, plan de acción priorizado y ficha por sucursal con metas | Cumple |
 | Análisis crítico de las recomendaciones antes de las conclusiones | *Análisis del caso*, apartado 6: cada recomendación con su valoración (viable, viable con condiciones o no viable) | Borrador para completar por el equipo |
 | Preguntas del caso (5 hallazgos, mejor y peor sucursal, productos, segmento, 5 decisiones) | *Análisis del caso*, apartados 1 a 5, recalculados con los filtros | Borrador para completar por el equipo |
 | Enlace público sin permisos adicionales | Publicación en Netlify (ver README) | Pendiente de publicar |
@@ -85,6 +86,19 @@ Cálculo independiente en Python (pandas) sobre las bases originales, comparado 
 |  | Productos no vendidos | 9 | 9 |
 
 Todas las cifras cuadran; las diferencias son solo de redondeo en la presentación.
+
+## Revisión crítica del tablero (versión 2)
+
+Se revisó el tablero sucursal por sucursal y se corrigieron cuatro mensajes que podían llevar a conclusiones equivocadas:
+
+| Antes | Ahora |
+|---|---|
+| «Los pedidos con descuento subieron de 20 % a 34 %» (parecía un problema de toda la cadena) | Dallas Downtown y Dallas North concentran los descuentos: 80 % de sus pedidos frente a 19 % en el resto |
+| Entrega a domicilio por ciudad | Entrega por sucursal, con las dos de Dallas señaladas |
+| «Descenso sostenido mes a mes» | Caída de golpe en enero de 2025 en todas las sucursales: causa común, no de gestión local |
+| «Reactivar clientes inactivos» | Los clientes no se fueron (recompra del 91 % por local): compran con menos frecuencia |
+
+También se añadió un control de calidad: solo hay ventas entre los días 1 y 28 de cada mes.
 
 ## Otras pruebas realizadas
 
